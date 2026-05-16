@@ -1,0 +1,5 @@
+name: OctopusPartys
+version: ${version}
+main: org.natth.octopuspartys.bungee.OctopusPartysBungee
+author: natth
+description: Partys and Friends system cross-server compatible

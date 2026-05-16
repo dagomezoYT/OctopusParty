@@ -1,0 +1,108 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1' apply false
+}
+
+jar.enabled = false
+
+allprojects {
+    group = 'org.natth.octopuspartys'
+    version = '1.0-SNAPSHOT'
+}
+
+subprojects {
+    apply plugin: 'java'
+    if (project.name != 'core') {
+        apply plugin: 'com.github.johnrengelman.shadow'
+    }
+
+    repositories {
+        mavenCentral()
+        maven {
+            name = "papermc-repo"
+            url = "https://repo.papermc.io/repository/maven-public/"
+        }
+        maven {
+            name = "spigotmc-repo"
+            url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/"
+        }
+        maven {
+            name = "sonatype"
+            url = "https://oss.sonatype.org/content/groups/public/"
+        }
+    }
+
+    def targetJavaVersion = 8
+    java {
+        def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+        sourceCompatibility = javaVersion
+        targetCompatibility = javaVersion
+        if (JavaVersion.current() < javaVersion) {
+            toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
+            options.release.set(targetJavaVersion)
+        }
+    }
+
+    processResources {
+        def props = [version: project.version]
+        inputs.properties props
+        filteringCharset 'UTF-8'
+        filesMatching(['plugin.yml', 'bungee.yml', 'velocity-plugin.json']) {
+            expand props
+        }
+    }
+
+    tasks.withType(Jar).configureEach {
+        if (project.name != 'core') {
+            archiveBaseName.set("OctopusPartys-${project.name.capitalize()}")
+            archiveVersion.set("")
+            archiveClassifier.set("unshaded")
+            duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        }
+    }
+
+    if (project.name != 'core') {
+        tasks.named('shadowJar') {
+            archiveBaseName.set("OctopusPartys-${project.name.capitalize()}")
+            archiveVersion.set("")
+            archiveClassifier.set("")
+            duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        }
+
+        tasks.build {
+            dependsOn tasks.shadowJar
+        }
+    }
+}
+
+// Fixed copy task
+task copyJars(type: Copy) {
+    dependsOn subprojects.build
+    into "${rootProject.buildDir}/libs"
+    
+    subprojects.each { sub ->
+        if (sub.name != 'core') {
+            // Take the shadowJar output
+            from(sub.tasks.named("shadowJar")) {
+                rename { "OctopusPartys-${sub.name.capitalize()}.jar" }
+            }
+        }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// Add a convenience root JAR that is JUST the Spigot one
+task rootJar(type: Copy) {
+    dependsOn ":spigot:shadowJar"
+    from(project(":spigot").tasks.named("shadowJar"))
+    into "${rootProject.buildDir}/libs"
+    rename { "OctopusPartys-${project.version}.jar" }
+}
+
+build.dependsOn(copyJars, rootJar)

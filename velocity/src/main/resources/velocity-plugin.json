@@ -1,0 +1,10 @@
+{
+  "id": "octopuspartys",
+  "name": "OctopusPartys",
+  "version": "1.0-SNAPSHOT",
+  "description": "Partys and Friends system cross-server compatible",
+  "authors": [
+    "natth"
+  ],
+  "main": "org.natth.octopuspartys.velocity.OctopusPartysVelocity"
+}

@@ -1,0 +1,20 @@
+# ========================================== #
+#          OctopusPartys Settings            #
+# ========================================== #
+
+# Si is-proxy-network es 'true', este servidor Spigot no manejará
+# centralmente la party, sino que le enviará las órdenes
+# al plugin de BungeeCord / Velocity.
+# Ponlo en 'false' si tu servidor no tiene Proxy (Survival, Factions, etc).
+is-proxy-network: false
+
+# Configuración de Base de Datos compartida (MySQL)
+# ¡Debe ser la misma en todos los servidores para que los Amigos se sincronicen!
+database:
+  mysql:
+    host: localhost
+    port: 3306
+    database: octopus
+    username: root
+    password: ""
+    useSSL: false

@@ -1,0 +1,6 @@
+rootProject.name = 'OctopusPartys'
+
+include 'core'
+include 'spigot'
+include 'bungee'
+include 'velocity'

@@ -1,0 +1,14 @@
+name: OctopusPartys
+version: ${version}
+main: org.natth.octopuspartys.spigot.OctopusPartysSpigot
+author: natth
+description: Partys and Friends system cross-server compatible
+
+
+commands:
+  friend:
+    description: "Manage your friends"
+    aliases: [f, friends, amigo, amigos]
+  party:
+    description: "Manage your party"
+    aliases: [p, grupo]

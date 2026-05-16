@@ -1,0 +1,21 @@
+# ========================================== #
+#          OctopusPartys Messages            #
+# ========================================== #
+# Solo contiene textos del GUI de Amigos.
+# Los mensajes de comandos están hardcodeados en el plugin.
+# Soporta códigos de color con &
+
+gui:
+  friends-title: "&8Amigos - Página %page%"
+  head-status-online: "&aConectado"
+  head-status-offline: "&cDesconectado"
+  head-name-format: "&e%player%"
+  head-click-lore: "&7Click para enviar party"
+  empty-slot: "&7Vacío..."
+  prev-page: "&aPágina Anterior"
+  next-page: "&aSiguiente Página"
+  book-name: "&aOpciones / Volver"
+  book-lore:
+    - "&7Click para volver"
+    - "&7al menú principal."
+  book-command: "profile"
